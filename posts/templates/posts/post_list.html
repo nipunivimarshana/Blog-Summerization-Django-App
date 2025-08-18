@@ -1,0 +1,26 @@
+<!-- posts/templates/posts/post_list.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My AI-Powered Blog</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: auto; padding: 20px; }
+        article { border-bottom: 1px solid #ccc; padding-bottom: 20px; margin-bottom: 20px; }
+        h2 a { text-decoration: none; color: #333; }
+    </style>
+</head>
+<body>
+    <h1>My AI-Powered Blog</h1>
+    
+    {% for post in posts %}
+        <article>
+            <h2><a href="{% url 'post_detail' pk=post.pk %}">{{ post.title }}</a></h2>
+            <p><strong>Summary:</strong> {{ post.summary }}</p>
+            <small>Published on: {{ post.created_at }}</small>
+        </article>
+    {% empty %}
+        <p>No blog posts have been created yet. Go to the admin panel to add one!</p>
+    {% endfor %}
+</body>
+</html>
